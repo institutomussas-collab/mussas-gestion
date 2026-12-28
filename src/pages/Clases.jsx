@@ -145,8 +145,7 @@ export default function Clases() {
     ]);
     const csvContent = [headers, ...rows]
       .map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';'))
-      .join('
-');
+      .join('\n');
 
     const blob = new Blob(['﻿' + csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
